@@ -391,13 +391,9 @@
          EVENTS & BULK CATERING ANYWHERE IN AKWA IBOM (Background Video Band)
          =================================================================== -->
     <section class="events-section" id="events">
-      <div class="events-video-stage" aria-hidden="true">
-        <div class="events-video-panel">
-          <video src="assets/videos/events-1.mp4" preload="auto" autoplay muted loop playsinline></video>
-        </div>
-        <div class="events-video-panel events-video-panel--side">
-          <video src="assets/videos/events-2.mp4" preload="auto" autoplay muted loop playsinline></video>
-        </div>
+      <div class="events-video-stage" id="events-video-stage" aria-hidden="true">
+        <video class="stage-video is-active" src="assets/videos/events-1.mp4" preload="auto" autoplay muted playsinline></video>
+        <video class="stage-video" src="assets/videos/events-2.mp4" preload="auto" muted playsinline></video>
       </div>
       <div class="events-scrim" aria-hidden="true"></div>
 
@@ -556,17 +552,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Mobile Floating Order Bar -->
-  <div class="mobile-order-bar" id="mobile-order-bar">
-    <div>
-      <div style="font-size: 0.74rem; opacity: 0.78;">Order bag</div>
-      <div style="font-family: var(--font-display); font-weight: 700;" class="tabular-nums">
-        <span id="mobile-bag-count">0</span> items &bull; <span id="mobile-bag-total">₦0</span>
-      </div>
-    </div>
-    <a href="#order-panel" class="pill-btn pill-btn--orange">Checkout</a>
-  </div>
 
   <!-- Receipt / Order Summary Preview Modal -->
   <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">

@@ -423,8 +423,6 @@
     const step2TotalEl = document.getElementById("step2-total");
     const headerBadge = document.getElementById("header-bag-count");
     const panelBagCount = document.getElementById("panel-bag-count");
-    const mobileCount = document.getElementById("mobile-bag-count");
-    const mobileTotal = document.getElementById("mobile-bag-total");
 
     const totalUnits = state.cart.reduce((sum, entry) => sum + entry.qty, 0);
     const subtotal = state.cart.reduce((sum, entry) => sum + entry.unitPrice * entry.qty, 0);
@@ -435,13 +433,6 @@
     if (step2TotalEl) step2TotalEl.textContent = formatNaira(subtotal);
     if (headerBadge) headerBadge.textContent = String(totalUnits);
     if (panelBagCount) panelBagCount.textContent = String(totalUnits);
-    if (mobileCount) mobileCount.textContent = String(totalUnits);
-    if (mobileTotal) mobileTotal.textContent = formatNaira(subtotal);
-
-    const mobileBar = document.getElementById("mobile-order-bar");
-    if (mobileBar) {
-      mobileBar.classList.toggle("is-visible", window.scrollY > 260 && state.cart.length > 0);
-    }
 
     if (!listEl) return;
 
@@ -689,6 +680,65 @@
   }
 
   // ==========================================================================
+  // FULL-SCREEN SEQUENTIAL VIDEO ROTATOR (Events)
+  // ==========================================================================
+
+  function initVideoRotator(stageId, maxClipMs = 7000) {
+    const stage = document.getElementById(stageId);
+    if (!stage) return;
+    const videos = Array.from(stage.querySelectorAll("video.stage-video"));
+    if (videos.length === 0) return;
+
+    if (videos.length === 1) {
+      videos[0].loop = true;
+      videos[0].play().catch(() => {});
+      return;
+    }
+
+    let currentIdx = 0;
+    let advanceTimer = null;
+
+    const showIndex = (nextIdx) => {
+      clearTimeout(advanceTimer);
+      const prev = videos[currentIdx];
+      const next = videos[nextIdx];
+
+      next.currentTime = 0;
+      next.classList.add("is-active");
+      next.play().catch(() => {});
+
+      if (prev && prev !== next) {
+        prev.classList.remove("is-active");
+        setTimeout(() => {
+          if (!prev.classList.contains("is-active")) {
+            prev.pause();
+          }
+        }, 750);
+      }
+
+      currentIdx = nextIdx;
+      advanceTimer = setTimeout(() => {
+        showIndex((currentIdx + 1) % videos.length);
+      }, maxClipMs);
+    };
+
+    videos.forEach((vid, idx) => {
+      vid.addEventListener("ended", () => {
+        if (idx === currentIdx) {
+          showIndex((currentIdx + 1) % videos.length);
+        }
+      });
+    });
+
+    // Kick off first video cleanly
+    videos[0].classList.add("is-active");
+    videos[0].play().catch(() => {});
+    advanceTimer = setTimeout(() => {
+      showIndex(1 % videos.length);
+    }, maxClipMs);
+  }
+
+  // ==========================================================================
   // NON-DISRUPTIVE SCROLL REVEALS (IntersectionObserver + visibility safety)
   // ==========================================================================
 
@@ -742,15 +792,13 @@
     renderQuickSides();
     renderCart();
     renderVideos();
+    initVideoRotator("events-video-stage", 7500);
     initScrollReveals();
 
-    // Header backdrop & mobile order bar visibility on scroll
+    // Header backdrop on scroll
     const header = document.getElementById("site-header");
-    const mobileBar = document.getElementById("mobile-order-bar");
     const syncHeader = () => {
-      const y = window.scrollY;
-      if (header) header.classList.toggle("is-scrolled", y > 24);
-      if (mobileBar) mobileBar.classList.toggle("is-visible", y > 260 && state.cart.length > 0);
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
     };
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });

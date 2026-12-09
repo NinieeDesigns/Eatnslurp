@@ -387,6 +387,34 @@ aside[id] {
   filter: contrast(1.04) saturate(1.08);
 }
 
+/* Full-screen sequential video stage for Events (one video plays at a time with smooth crossfade) */
+.events-video-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+}
+
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 0;
+  filter: contrast(1.04) saturate(1.08);
+  transition: opacity 700ms var(--ease-out);
+  pointer-events: none;
+}
+
+.stage-video.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -1386,30 +1414,6 @@ aside[id] {
   overflow: hidden;
 }
 
-.events-video-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  background: var(--bg-obsidian);
-}
-
-.events-video-panel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.events-video-panel video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.04) saturate(1.06);
-}
-
 .events-scrim {
   position: absolute;
   inset: 0;
@@ -1925,23 +1929,6 @@ aside[id] {
   transform: translateX(-50%) translateY(0);
 }
 
-.mobile-order-bar {
-  display: none;
-  position: fixed;
-  bottom: 0.9rem;
-  left: 1rem;
-  right: 1rem;
-  z-index: 85;
-  background: var(--bg-obsidian);
-  color: var(--ink-butter);
-  border: 1px solid rgba(242, 121, 29, 0.55);
-  border-radius: var(--radius-pill);
-  padding: 0.65rem 1rem 0.65rem 1.25rem;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-}
-
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -2007,14 +1994,6 @@ aside[id] {
     grid-template-columns: 1fr;
   }
 
-  .events-video-stage {
-    grid-template-columns: 1fr;
-  }
-
-  .events-video-panel--side {
-    display: none;
-  }
-
   .split-grid--reverse .split-media {
     order: 0;
   }
@@ -2023,28 +2002,6 @@ aside[id] {
   .flyers-row,
   .litre-hero-bar {
     grid-template-columns: 1fr;
-  }
-
-  .mobile-order-bar {
-    display: flex;
-    opacity: 0;
-    transform: translateY(16px);
-    pointer-events: none;
-    transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
-  }
-
-  .mobile-order-bar.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .hero {
-    padding-bottom: 5.5rem;
-  }
-
-  body {
-    padding-bottom: 4.5rem;
   }
 }
 
