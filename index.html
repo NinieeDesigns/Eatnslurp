@@ -27,8 +27,18 @@
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <nav aria-label="Primary Navigation">
-        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">
-          Menu
+        <button
+          class="mobile-menu-toggle"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
         <ul class="nav-links">
           <li><a href="#menu">Order menu</a></li>
@@ -44,8 +54,13 @@
       </a>
 
       <div class="header-actions">
-        <a href="#order-panel" class="pill-btn pill-btn--butter" id="header-bag-btn">
-          <span>Order bag</span>
+        <a href="#order-panel" class="pill-btn pill-btn--butter" id="header-bag-btn" aria-label="Order bag">
+          <svg class="bag-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-label">Order bag</span>
           <span class="bag-count-badge tabular-nums" id="header-bag-count">0</span>
         </a>
       </div>
@@ -75,13 +90,13 @@
     <section class="hero">
       <div class="hero-video-stage" aria-hidden="true">
         <div class="hero-video-panel hero-video-panel--side">
-          <video src="assets/videos/kitchen-2.mp4" poster="assets/images/litre-stews.jpg" autoplay muted loop playsinline></video>
+          <video src="assets/videos/kitchen-2.mp4" preload="auto" autoplay muted loop playsinline></video>
         </div>
         <div class="hero-video-panel">
-          <video src="assets/videos/kitchen-6.mp4" poster="assets/images/hero-feast.jpg" autoplay muted loop playsinline></video>
+          <video src="assets/videos/kitchen-6.mp4" preload="auto" autoplay muted loop playsinline></video>
         </div>
         <div class="hero-video-panel hero-video-panel--side">
-          <video src="assets/videos/kitchen-3.mp4" poster="assets/images/litre-soups.jpg" autoplay muted loop playsinline></video>
+          <video src="assets/videos/kitchen-3.mp4" preload="auto" autoplay muted loop playsinline></video>
         </div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -153,7 +168,7 @@
         <div class="split-media reveal reveal-delay-1">
           <video
             src="assets/videos/kitchen-4.mp4"
-            poster="assets/images/litre-soups.jpg"
+            preload="auto"
             autoplay
             muted
             loop
@@ -362,7 +377,7 @@
         <div class="split-media reveal reveal-delay-1">
           <video
             src="assets/videos/kitchen-2.mp4"
-            poster="assets/images/litre-stews.jpg"
+            preload="auto"
             autoplay
             muted
             loop
@@ -378,10 +393,10 @@
     <section class="events-section" id="events">
       <div class="events-video-stage" aria-hidden="true">
         <div class="events-video-panel">
-          <video src="assets/videos/events-1.mp4" poster="assets/images/litre-soups.jpg" autoplay muted loop playsinline></video>
+          <video src="assets/videos/events-1.mp4" preload="auto" autoplay muted loop playsinline></video>
         </div>
         <div class="events-video-panel events-video-panel--side">
-          <video src="assets/videos/events-2.mp4" poster="assets/images/peppersoup-bowl.jpg" autoplay muted loop playsinline></video>
+          <video src="assets/videos/events-2.mp4" preload="auto" autoplay muted loop playsinline></video>
         </div>
       </div>
       <div class="events-scrim" aria-hidden="true"></div>

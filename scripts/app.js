@@ -9,7 +9,6 @@
       title: "Stir-fried rice & spiced veggies",
       meta: "@eatnslurp_official • Instagram",
       videoSrc: "assets/videos/kitchen-1.mp4",
-      poster: "assets/images/sides-special.jpg",
     },
     {
       id: "reel-2",
@@ -18,7 +17,6 @@
       title: "Chicken & yam peppersoup",
       meta: "@eatnslurp • TikTok",
       videoSrc: "assets/videos/kitchen-5.mp4",
-      poster: "assets/images/peppersoup-bowl.jpg",
     },
     {
       id: "reel-3",
@@ -27,7 +25,6 @@
       title: "Sumptuous assorted meat stew",
       meta: "@eatnslurp_official • Instagram",
       videoSrc: "assets/videos/kitchen-2.mp4",
-      poster: "assets/images/litre-stews.jpg",
     },
     {
       id: "reel-4",
@@ -36,7 +33,6 @@
       title: "Packed vegetable soup litres",
       meta: "@eatnslurp • TikTok",
       videoSrc: "assets/videos/kitchen-4.mp4",
-      poster: "assets/images/litre-soups.jpg",
     },
   ];
 
@@ -166,11 +162,6 @@
       ? ["1 Litre", "2 Litres", "3 Litres", "4 Litres", "5 Litres"]
       : ["2 Litres", "2.5 Litres", "3.4 Litres", "4 Litres", "5 Litres"];
     const activeGlobal = isSoups ? state.globalSoupSize : state.globalStewSize;
-    const heroImg = isSoups ? "assets/images/litre-soups.jpg" : "assets/images/litre-stews.jpg";
-    const heading = isSoups ? "Litre soups (1L – 5L)" : "Litre stews & 15-pc fish selections";
-    const sub = isSoups
-      ? "Tap a pot size to compare every soup price at once, then add straight to your bag."
-      : "Pick a stew volume below (2L–5L) or add 15-piece fresh fish stews.";
 
     const globalSizePills = globalSizes
       .map(
@@ -188,64 +179,71 @@
       )
       .join("");
 
-    const rowsHtml = items
-      .map((item) => {
-        const sel = state.cardSelections[item.id];
-        const activeVariant = item.variants[sel.variantIndex] || item.variants[0];
-        const inBag = getItemCountInBag(item.id);
-        const variantPills = item.variants
-          .map(
-            (v, idx) => `
-            <button
-              type="button"
-              class="variant-pill ${idx === sel.variantIndex ? "is-selected" : ""}"
-              data-action="select-variant"
-              data-item-id="${item.id}"
-              data-index="${idx}"
-            >
-              ${escapeHtml(v.label)}
-            </button>
-          `
-          )
-          .join("");
+    const renderRow = (item) => {
+      const sel = state.cardSelections[item.id];
+      const activeVariant = item.variants[sel.variantIndex] || item.variants[0];
+      const inBag = getItemCountInBag(item.id);
+      const variantPills = item.variants
+        .map(
+          (v, idx) => `
+          <button
+            type="button"
+            class="variant-pill ${idx === sel.variantIndex ? "is-selected" : ""}"
+            data-action="select-variant"
+            data-item-id="${item.id}"
+            data-index="${idx}"
+          >
+            ${escapeHtml(v.label)}
+          </button>
+        `
+        )
+        .join("");
 
-        return `
-          <article class="litre-row" data-item-id="${item.id}">
-            <div>
-              <div class="litre-row-title-line">
-                <h3>${escapeHtml(item.name)}</h3>
-                ${inBag > 0 ? `<span class="in-bag-tag tabular-nums">${inBag} in bag</span>` : ""}
-              </div>
-              <p class="litre-row-desc">${escapeHtml(item.description)}</p>
-              <div class="variant-pills" style="margin-top: 0.55rem;">${variantPills}</div>
+      return `
+        <article class="litre-row" data-item-id="${item.id}">
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" class="litre-row-thumb" loading="lazy" />
+          <div>
+            <div class="litre-row-title-line">
+              <h3>${escapeHtml(item.name)}</h3>
+              ${inBag > 0 ? `<span class="in-bag-tag tabular-nums">${inBag} in bag</span>` : ""}
             </div>
-            <div class="litre-row-controls">
-              <span class="litre-row-price tabular-nums">${formatNaira(activeVariant.price)}</span>
-              <div class="qty-stepper" aria-label="Quantity selector">
-                <button type="button" class="qty-btn" data-action="card-qty" data-delta="-1" data-item-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
-                <span class="qty-value tabular-nums">${sel.qty}</span>
-                <button type="button" class="qty-btn" data-action="card-qty" data-delta="1" data-item-id="${item.id}" aria-label="Increase quantity">+</button>
-              </div>
-              <button type="button" class="add-dish-btn" data-action="add-to-cart" data-item-id="${item.id}" style="flex: 0 0 auto; min-width: 110px;">
-                Add &bull; ${formatNaira(activeVariant.price * sel.qty)}
-              </button>
+            <p class="litre-row-desc">${escapeHtml(item.description)}</p>
+            <div class="variant-pills" style="margin-top: 0.5rem;">${variantPills}</div>
+          </div>
+          <div class="litre-row-controls">
+            <span class="litre-row-price tabular-nums">${formatNaira(activeVariant.price)}</span>
+            <div class="qty-stepper" aria-label="Quantity selector">
+              <button type="button" class="qty-btn" data-action="card-qty" data-delta="-1" data-item-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-value tabular-nums">${sel.qty}</span>
+              <button type="button" class="qty-btn" data-action="card-qty" data-delta="1" data-item-id="${item.id}" aria-label="Increase quantity">+</button>
             </div>
-          </article>
-        `;
-      })
-      .join("");
+            <button type="button" class="add-dish-btn" data-action="add-to-cart" data-item-id="${item.id}" style="flex: 0 0 auto; min-width: 110px;">
+              Add &bull; ${formatNaira(activeVariant.price * sel.qty)}
+            </button>
+          </div>
+        </article>
+      `;
+    };
+
+    let rowsSectionHtml = "";
+    if (!isSoups) {
+      const litreStews = items.filter((i) => i.variants.length > 1);
+      const fishStews = items.filter((i) => i.variants.length === 1);
+      rowsSectionHtml = `
+        ${litreStews.length ? `<div class="litre-rows-list">${litreStews.map(renderRow).join("")}</div>` : ""}
+        ${fishStews.length ? `<h3 class="litre-subhead">Special fish selections (15 pcs)</h3><div class="litre-rows-list">${fishStews.map(renderRow).join("")}</div>` : ""}
+      `;
+    } else {
+      rowsSectionHtml = `<div class="litre-rows-list">${items.map(renderRow).join("")}</div>`;
+    }
 
     return `
       <div class="litre-builder-wrap">
-        <div class="litre-hero-bar">
-          <img src="${heroImg}" alt="${escapeHtml(heading)}" class="litre-hero-thumb" />
-          <div>
-            <h3 style="font-family: var(--font-display); margin: 0 0 0.25rem; font-size: 1.15rem;">${escapeHtml(heading)}</h3>
-            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">${escapeHtml(sub)}</p>
-            <div class="litre-global-sizes">${globalSizePills}</div>
-          </div>
+        <div class="litre-size-bar" role="group" aria-label="Select pot volume">
+          <span class="litre-size-label">Select pot volume:</span>
+          <div class="litre-global-sizes">${globalSizePills}</div>
         </div>
-        <div class="litre-rows-list">${rowsHtml}</div>
+        ${rowsSectionHtml}
       </div>
     `;
   }
@@ -655,7 +653,7 @@
         <div class="video-thumb-wrap">
           <video
             src="${reel.videoSrc}"
-            poster="${reel.poster}"
+            preload="auto"
             autoplay
             muted
             loop
