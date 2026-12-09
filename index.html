@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eatnslurp — Nigerian Cloud Kitchen in Uyo, Akwa Ibom</title>
+  <meta
+    name="description"
+    content="eatnslurp cooks fresh Nigerian soups, rich stews, and steaming peppersoup bowls to order in Uyo, Akwa Ibom. Order bowls or 1L–5L pots any day via WhatsApp."
+  />
+
+  <!-- Fonts: Sora (headers & UI controls) + Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/jpeg" href="assets/brand/eatnslurp-logo.jpg" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <nav aria-label="Primary Navigation">
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">
+          Menu
+        </button>
+        <ul class="nav-links">
+          <li><a href="#menu">Order menu</a></li>
+          <li><a href="#story">Our kitchen</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#videos">Reels</a></li>
+        </ul>
+      </nav>
+
+      <a href="#top" class="brand-center" aria-label="eatnslurp home">
+        <img src="assets/brand/eatnslurp-logo.jpg" alt="eatnslurp logo" class="brand-logo-img" />
+        <span class="brand-wordmark">eatn<span class="accent">slurp</span></span>
+      </a>
+
+      <div class="header-actions">
+        <a href="#order-panel" class="pill-btn pill-btn--butter" id="header-bag-btn">
+          <span>Order bag</span>
+          <span class="bag-count-badge tabular-nums" id="header-bag-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Modal -->
+  <div class="modal-backdrop" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="modal-dialog modal-dialog--light">
+      <button class="modal-close" data-close-modal="mobile-drawer" aria-label="Close navigation">&times;</button>
+      <h3 style="font-family: var(--font-display); margin-top: 0;">Explore eatnslurp</h3>
+      <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.25rem; font-family: var(--font-display); font-size: 1.12rem;">
+        <a href="#menu" class="mobile-nav-link">Order menu &amp; prices</a>
+        <a href="#story" class="mobile-nav-link">Our kitchen in Uyo</a>
+        <a href="#events" class="mobile-nav-link">Events &amp; catering</a>
+        <a href="#videos" class="mobile-nav-link">Kitchen reels</a>
+        <a href="#flyers" class="mobile-nav-link">Price flyers</a>
+        <a href="tel:08024580448" style="color: var(--accent-orange);">Call 08024580448</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HERO SECTION (Savor.it-inspired corner headline + 3-panel crisp video)
+       ===================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-video-stage" aria-hidden="true">
+        <div class="hero-video-panel hero-video-panel--side">
+          <video src="assets/videos/kitchen-2.mp4" poster="assets/images/litre-stews.jpg" autoplay muted loop playsinline></video>
+        </div>
+        <div class="hero-video-panel">
+          <video src="assets/videos/kitchen-6.mp4" poster="assets/images/hero-feast.jpg" autoplay muted loop playsinline></video>
+        </div>
+        <div class="hero-video-panel hero-video-panel--side">
+          <video src="assets/videos/kitchen-3.mp4" poster="assets/images/litre-soups.jpg" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-corner-grid">
+        <h1 class="hero-title">
+          Hot Nigerian soups &amp; stews, cooked fresh to order.
+        </h1>
+
+        <div class="hero-right-cta">
+          <p class="hero-right-copy">
+            Steaming peppersoup bowls &amp; 1L–5L family pots cooked fresh to order, any day.
+          </p>
+          <a href="#menu" class="order-down-cta">
+            <span>Order now</span>
+            <span class="blink-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MARQUEE RIBBON
+         =================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          <span>Catfish peppersoup</span><span class="marquee-sep"></span>
+          <span>Eatnslurp special</span><span class="marquee-sep"></span>
+          <span>Afang &amp; white soup</span><span class="marquee-sep"></span>
+          <span>Fisherman soup</span><span class="marquee-sep"></span>
+          <span>1L – 5L cloud pots</span><span class="marquee-sep"></span>
+          <span>Fresh croaker stew</span><span class="marquee-sep"></span>
+          <span>Delivered hot to your door</span><span class="marquee-sep"></span>
+        </div>
+        <div class="marquee-item">
+          <span>Catfish peppersoup</span><span class="marquee-sep"></span>
+          <span>Eatnslurp special</span><span class="marquee-sep"></span>
+          <span>Afang &amp; white soup</span><span class="marquee-sep"></span>
+          <span>Fisherman soup</span><span class="marquee-sep"></span>
+          <span>1L – 5L cloud pots</span><span class="marquee-sep"></span>
+          <span>Fresh croaker stew</span><span class="marquee-sep"></span>
+          <span>Delivered hot to your door</span><span class="marquee-sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         OLIVE STORY SPLIT (Uyo cloud kitchen + kitchen video)
+         =================================================================== -->
+    <section class="editorial-split editorial-split--olive" id="story">
+      <div class="container split-grid">
+        <div class="reveal">
+          <h2 class="split-statement">
+            Cooked fresh in Uyo. Delivered hot to your door any day.
+          </h2>
+          <p class="split-body">
+            eatnslurp is a made-to-order cloud kitchen. Whether it&rsquo;s a quick bowl of catfish peppersoup
+            on a Tuesday or 5 litres of Afang and Egusi stocked for the month, we start cooking only when your order drops.
+          </p>
+          <a href="#menu" class="pill-btn pill-btn--butter">Choose your meal</a>
+        </div>
+
+        <div class="split-media reveal reveal-delay-1">
+          <video
+            src="assets/videos/kitchen-4.mp4"
+            poster="assets/images/litre-soups.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MERGED SMART MENU & INTERACTIVE 2-STEP ORDER BUILDER
+         =================================================================== -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2 class="section-title">Build your order from what&rsquo;s cooking</h2>
+            <p class="section-subtitle">
+              Pick a category below, customize bowls or litre pots, and send your order straight to WhatsApp.
+            </p>
+          </div>
+          <a href="#flyers" class="pill-btn pill-btn--outline-dark">View price flyers</a>
+        </div>
+
+        <!-- Unified Toolbar -->
+        <div class="menu-toolbar reveal">
+          <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+            <button class="tab-btn is-active" data-cat="bowls" role="tab" aria-selected="true">Peppersoup &amp; bowls (6)</button>
+            <button class="tab-btn" data-cat="soups" role="tab" aria-selected="false">Litre soups (11)</button>
+            <button class="tab-btn" data-cat="stews" role="tab" aria-selected="false">Litre &amp; fish stews (10)</button>
+            <button class="tab-btn" data-cat="sides" role="tab" aria-selected="false">Sides (5)</button>
+            <button class="tab-btn" data-cat="all" role="tab" aria-selected="false" id="tab-all-btn">All dishes</button>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg class="menu-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="menu-search"
+              class="menu-search"
+              placeholder="Search Afang, Catfish, Egusi..."
+              aria-label="Search menu items"
+            />
+          </div>
+        </div>
+
+        <!-- Workbench: Smart Left Menu + 2-Step Right Order Panel -->
+        <div class="order-workbench">
+          <div id="menu-stage" aria-live="polite">
+            <!-- Populated dynamically by scripts/app.js -->
+          </div>
+
+          <aside class="order-summary-panel" id="order-panel" aria-label="Order Summary and WhatsApp Checkout">
+            <div class="panel-step-tabs" role="tablist" aria-label="Order Panel Steps">
+              <button type="button" class="step-tab-btn is-active" id="step-tab-bag">
+                1. Your bag (<span id="panel-bag-count" class="tabular-nums">0</span>)
+              </button>
+              <button type="button" class="step-tab-btn" id="step-tab-delivery">
+                2. Delivery
+              </button>
+            </div>
+
+            <!-- STEP 1: BAG REVIEW & SMART SIDE PAIRINGS -->
+            <div id="panel-step-1">
+              <div class="summary-head">
+                <h3>Order summary</h3>
+                <button type="button" class="clear-bag-btn" id="clear-bag-btn">Clear all</button>
+              </div>
+
+              <div class="cart-list" id="cart-list"></div>
+
+              <div class="quick-sides-box">
+                <p>Pair with a side (tap to add):</p>
+                <div class="quick-side-pills" id="quick-side-pills"></div>
+              </div>
+
+              <div class="price-breakdown">
+                <div class="breakdown-row">
+                  <span>Selected items (<span id="summary-item-count" class="tabular-nums">0</span>)</span>
+                  <span id="summary-subtotal" class="tabular-nums">₦0</span>
+                </div>
+                <div class="breakdown-row">
+                  <span>Food-grade bowls</span>
+                  <span>Included</span>
+                </div>
+                <div class="breakdown-row">
+                  <span>Dispatch fee</span>
+                  <span>Confirmed on WhatsApp</span>
+                </div>
+                <div class="breakdown-row total">
+                  <span>Estimated total</span>
+                  <span id="summary-total" class="tabular-nums">₦0</span>
+                </div>
+              </div>
+
+              <div class="checkout-stack">
+                <button type="button" class="pill-btn pill-btn--orange" id="go-delivery-btn">
+                  Continue to delivery &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: DELIVERY & DIRECT WHATSAPP -->
+            <div id="panel-step-2" class="is-hidden">
+              <div class="summary-head">
+                <h3>Delivery details</h3>
+                <button type="button" class="clear-bag-btn" id="back-to-bag-btn">&larr; Edit bag</button>
+              </div>
+
+              <form class="order-form" id="checkout-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cust-name">Full name *</label>
+                    <input type="text" id="cust-name" required placeholder="e.g. Iniobong Udoh" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cust-phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="cust-phone" required placeholder="e.g. 0803 123 4567" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cust-zone">Delivery area *</label>
+                  <select id="cust-zone" required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="cust-address">Street address &amp; landmark *</label>
+                  <input type="text" id="cust-address" required placeholder="House no, street name, or nearest landmark" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cust-date">Delivery day *</label>
+                    <input type="date" id="cust-date" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="cust-time">Time wanted *</label>
+                    <input type="time" id="cust-time" required value="14:00" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cust-notes">Spice level or off-menu notes</label>
+                  <textarea
+                    id="cust-notes"
+                    rows="2"
+                    placeholder="e.g. Medium pepper, extra scent leaf, no ponmo..."
+                  ></textarea>
+                </div>
+
+                <p class="off-menu-note">
+                  <strong>Note:</strong> Off-menu demands attract additional charges. Food total: <strong id="step2-total" class="tabular-nums">₦0</strong>.
+                </p>
+
+                <div class="checkout-stack">
+                  <button type="submit" class="pill-btn pill-btn--orange">
+                    Send order straight to WhatsApp &rarr;
+                  </button>
+                  <button type="button" class="pill-btn pill-btn--outline-dark" id="preview-receipt-btn">
+                    Preview &amp; copy summary
+                  </button>
+                </div>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TERRACOTTA LITRE GUIDE SPLIT
+         =================================================================== -->
+    <section class="editorial-split editorial-split--terracotta" id="guide">
+      <div class="container split-grid split-grid--reverse">
+        <div class="reveal">
+          <h2 class="split-statement">
+            Packed by the litre for daily meals and group tables.
+          </h2>
+          <p class="split-body">
+            From Buka-style Assorted Meat Stew to 15-piece Fresh Croaker Fish Stew and Fisherman Soup,
+            every pot is balanced with whole native spices and generous protein portions.
+          </p>
+
+          <div class="split-pillars">
+            <div class="pillar">
+              <h4>1L – 2.5L</h4>
+              <p>Built for solo meals, couples, and fridge stock.</p>
+            </div>
+            <div class="pillar">
+              <h4>3L – 4L</h4>
+              <p>Family-sized pots ready to portion and freeze.</p>
+            </div>
+            <div class="pillar">
+              <h4>5L &amp; 15-pc</h4>
+              <p>Hosting, gatherings, and bulk soup orders.</p>
+            </div>
+          </div>
+
+          <a href="#flyers" class="pill-btn pill-btn--butter">See official price flyers</a>
+        </div>
+
+        <div class="split-media reveal reveal-delay-1">
+          <video
+            src="assets/videos/kitchen-2.mp4"
+            poster="assets/images/litre-stews.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EVENTS & BULK CATERING ANYWHERE IN AKWA IBOM (Background Video Band)
+         =================================================================== -->
+    <section class="events-section" id="events">
+      <div class="events-video-stage" aria-hidden="true">
+        <div class="events-video-panel">
+          <video src="assets/videos/events-1.mp4" poster="assets/images/litre-soups.jpg" autoplay muted loop playsinline></video>
+        </div>
+        <div class="events-video-panel events-video-panel--side">
+          <video src="assets/videos/events-2.mp4" poster="assets/images/peppersoup-bowl.jpg" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+      <div class="events-scrim" aria-hidden="true"></div>
+
+      <div class="container events-center-content reveal">
+        <span class="events-tag">Akwa Ibom Events &amp; Bulk Catering</span>
+        <h2>Hosting an event anywhere in Akwa Ibom?</h2>
+        <p>
+          Birthdays, traditional weddings, office lunches, and family gatherings—book freshly cooked
+          pots, trays, and peppersoup bowls delivered anywhere across the state.
+        </p>
+        <div class="events-actions">
+          <a
+            href="https://wa.me/2348024580448?text=Hello%20eatnslurp!%20I%27d%20like%20to%20book%20food%20catering%20for%20an%20event%20in%20Akwa%20Ibom.%20Event%20date%2C%20location%20%26%20guest%20count%3A%20"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-btn pill-btn--butter"
+          >
+            Book event on WhatsApp &rarr;
+          </a>
+          <a href="tel:08024580448" class="pill-btn pill-btn--outline-light">
+            Call 08024580448
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STRAIGHT FROM THE POT (Mixed IG & TikTok Reels — direct profile links)
+         =================================================================== -->
+    <section class="videos-section" id="videos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2 class="section-title">Straight from the pot</h2>
+            <p class="section-subtitle">
+              Real clips from Instagram &amp; TikTok—click any video to watch directly on our profile.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PRINTED MENU FLYERS
+         =================================================================== -->
+    <section class="how-section" id="flyers">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2 class="section-title">Official menu sheets</h2>
+            <p class="section-subtitle">
+              Tap any flyer below to zoom into the full price list.
+            </p>
+          </div>
+        </div>
+
+        <div class="flyers-row">
+          <div class="flyer-card reveal" data-flyer-src="assets/brand/menu-bowls-sides.jpg" data-flyer-title="Peppersoup, Specials &amp; Sides Menu">
+            <img src="assets/brand/menu-bowls-sides.jpg" alt="Eatnslurp Peppersoup and Sides Menu Flyer" loading="lazy" />
+            <div class="flyer-card-caption">
+              <span>Bowls &amp; sides menu</span>
+              <span>Zoom &rarr;</span>
+            </div>
+          </div>
+          <div class="flyer-card reveal reveal-delay-1" data-flyer-src="assets/brand/menu-soup-litres.jpg" data-flyer-title="1L – 5L Nigerian Soup Menu">
+            <img src="assets/brand/menu-soup-litres.jpg" alt="Eatnslurp Soup Litre Menu Flyer" loading="lazy" />
+            <div class="flyer-card-caption">
+              <span>Soup litre menu</span>
+              <span>Zoom &rarr;</span>
+            </div>
+          </div>
+          <div class="flyer-card reveal reveal-delay-2" data-flyer-src="assets/brand/menu-stew-litres.jpg" data-flyer-title="2L – 5L Stew &amp; Special Selections Menu">
+            <img src="assets/brand/menu-stew-litres.jpg" alt="Eatnslurp Stew Litre Menu Flyer" loading="lazy" />
+            <div class="flyer-card-caption">
+              <span>Stew litre menu</span>
+              <span>Zoom &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER (NOTHIN'-inspired editorial layout with animated socials & wordmark)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-lead">
+          <h2>Craving something hot? Let&rsquo;s cook.</h2>
+          <div class="footer-cta-pills">
+            <a
+              href="https://wa.me/2348024580448?text=Hello%20eatnslurp!%20I%27d%20like%20to%20place%20an%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-pill"
+            >
+              <span>Order on WhatsApp</span>
+              <span class="arrow-shift" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="tel:08024580448" class="footer-pill">
+              <span>Call 08024580448</span>
+              <span class="arrow-shift" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-socials" aria-label="Social Channels">
+          <a
+            href="https://www.instagram.com/eatnslurp_official?knvt=bzR0aWxvaHNkamJu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-link"
+          >
+            <span>Instagram</span>
+            <span class="social-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            href="https://www.tiktok.com/@eatnslurp?_r=1&_t=ZS-9C4FhWDBZeJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-link"
+          >
+            <span>TikTok</span>
+            <span class="social-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            href="https://wa.me/2348024580448"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-link"
+          >
+            <span>WhatsApp</span>
+            <span class="social-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="footer-giant-wordmark" aria-hidden="true">
+        eatn<span class="accent">slurp</span>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; <span id="footer-year">2026</span> eatnslurp &mdash; Uyo, Akwa Ibom</span>
+        <div class="footer-bottom-links">
+          <a href="#menu">Order menu</a>
+          <a href="#story">Our kitchen</a>
+          <a href="#events">Events</a>
+          <a href="#videos">Reels</a>
+          <a href="#flyers">Price flyers</a>
+        </div>
+        <span>08024580448</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Order Bar -->
+  <div class="mobile-order-bar" id="mobile-order-bar">
+    <div>
+      <div style="font-size: 0.74rem; opacity: 0.78;">Order bag</div>
+      <div style="font-family: var(--font-display); font-weight: 700;" class="tabular-nums">
+        <span id="mobile-bag-count">0</span> items &bull; <span id="mobile-bag-total">₦0</span>
+      </div>
+    </div>
+    <a href="#order-panel" class="pill-btn pill-btn--orange">Checkout</a>
+  </div>
+
+  <!-- Receipt / Order Summary Preview Modal -->
+  <div class="modal-backdrop" id="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-dialog modal-dialog--light">
+      <button class="modal-close" data-close-modal="receipt-modal" aria-label="Close receipt">&times;</button>
+      <p style="font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; color: var(--accent-orange); margin: 0 0 0.25rem;">eatnslurp Order Ticket</p>
+      <h3 id="receipt-modal-title" style="font-family: var(--font-display); margin: 0;">Formatted order summary</h3>
+      <div class="receipt-box" id="receipt-text"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <button type="button" class="pill-btn pill-btn--dark" id="copy-receipt-btn">Copy summary</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--orange" id="modal-wa-link">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flyer Lightbox Modal -->
+  <div class="modal-backdrop" id="flyer-modal" role="dialog" aria-modal="true" aria-labelledby="flyer-modal-title">
+    <div class="modal-dialog" style="max-width: 640px;">
+      <button class="modal-close" data-close-modal="flyer-modal" aria-label="Close flyer">&times;</button>
+      <h3 id="flyer-modal-title" style="font-family: var(--font-display); margin: 0 2.5rem 1rem 0;">Menu Flyer</h3>
+      <img id="flyer-modal-img" src="assets/brand/menu-bowls-sides.jpg" alt="Eatnslurp Official Menu Flyer" style="width: 100%; border-radius: 14px;" />
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- App Logic -->
+  <script src="scripts/menu-data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
