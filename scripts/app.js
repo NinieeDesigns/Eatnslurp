@@ -95,11 +95,11 @@
 
   function escapeHtml(str) {
     return String(str)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#39;");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function getItemCountInBag(itemId) {
@@ -201,7 +201,7 @@
 
       return `
         <article class="litre-row" data-item-id="${item.id}">
-          <img src="${item.image}" alt="${escapeHtml(item.name)}" class="litre-row-thumb" loading="lazy" />
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" class="litre-row-thumb" loading="lazy" decoding="async" width="76" height="76" />
           <div>
             <div class="litre-row-title-line">
               <h3>${escapeHtml(item.name)}</h3>
@@ -297,7 +297,7 @@
     return `
       <article class="dish-card" data-item-id="${item.id}">
         <div class="dish-card-media">
-          <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" />
           ${item.badge ? `<span class="dish-badge">${escapeHtml(item.badge)}</span>` : ""}
         </div>
         <div class="dish-card-body">
@@ -331,6 +331,61 @@
     `;
   }
 
+  function updateSingleItemUI(itemId) {
+    const item = MENU_ITEMS.find((m) => m.id === itemId);
+    if (!item) return;
+    const card = document.querySelector(`#menu-stage [data-item-id="${itemId}"]`);
+    if (!card) return;
+
+    const sel = state.cardSelections[itemId];
+    const activeVariant = item.variants[sel.variantIndex] || item.variants[0];
+    const inBag = getItemCountInBag(itemId);
+
+    // Update variant pills
+    card.querySelectorAll('[data-action="select-variant"]').forEach((pill) => {
+      pill.classList.toggle("is-selected", Number(pill.dataset.index) === sel.variantIndex);
+    });
+
+    // Update option pills
+    card.querySelectorAll('[data-action="select-option"]').forEach((pill) => {
+      pill.classList.toggle("is-selected", Number(pill.dataset.index) === sel.optionIndex);
+    });
+
+    // Update price, qty, and add button text
+    const priceEl = card.querySelector(".dish-price, .litre-row-price");
+    if (priceEl) priceEl.textContent = formatNaira(activeVariant.price);
+
+    const qtyEl = card.querySelector(".qty-value");
+    if (qtyEl) qtyEl.textContent = String(sel.qty);
+
+    const addBtn = card.querySelector('[data-action="add-to-cart"]');
+    if (addBtn) addBtn.innerHTML = `Add &bull; ${formatNaira(activeVariant.price * sel.qty)}`;
+
+    syncItemBagTag(card, inBag);
+  }
+
+  function syncItemBagTag(card, inBag) {
+    let tag = card.querySelector(".in-bag-tag");
+    if (inBag > 0) {
+      if (!tag) {
+        tag = document.createElement("span");
+        tag.className = "in-bag-tag tabular-nums";
+        const anchor = card.querySelector(".litre-row-title-line, .dish-header > div");
+        if (anchor) anchor.appendChild(tag);
+      }
+      tag.textContent = `${inBag} in bag`;
+    } else if (tag) {
+      tag.remove();
+    }
+  }
+
+  function refreshAllInBagTags() {
+    document.querySelectorAll("#menu-stage [data-item-id]").forEach((card) => {
+      const id = card.dataset.itemId;
+      syncItemBagTag(card, getItemCountInBag(id));
+    });
+  }
+
   function handleMenuStageClick(e) {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
@@ -345,7 +400,11 @@
         const idx = m.variants.findIndex((v) => v.label === size);
         if (idx !== -1) state.cardSelections[m.id].variantIndex = idx;
       });
-      renderMenu();
+      // Update global bar pills + each row in place (no image reload!)
+      document.querySelectorAll('#menu-stage [data-action="set-global-size"]').forEach((p) => {
+        p.classList.toggle("is-selected", p.dataset.size === size);
+      });
+      MENU_ITEMS.filter((m) => m.category === category).forEach((m) => updateSingleItemUI(m.id));
       return;
     }
 
@@ -355,18 +414,18 @@
 
     if (action === "select-variant") {
       sel.variantIndex = Number(btn.dataset.index) || 0;
-      renderMenu();
+      updateSingleItemUI(itemId);
     } else if (action === "select-option") {
       sel.optionIndex = Number(btn.dataset.index) || 0;
-      renderMenu();
+      updateSingleItemUI(itemId);
     } else if (action === "card-qty") {
       const delta = Number(btn.dataset.delta) || 0;
       sel.qty = Math.max(1, Math.min(25, sel.qty + delta));
-      renderMenu();
+      updateSingleItemUI(itemId);
     } else if (action === "add-to-cart") {
       addItemToCart(item, sel);
       sel.qty = 1;
-      renderMenu();
+      updateSingleItemUI(itemId);
     }
   }
 
@@ -486,7 +545,7 @@
 
     saveCart();
     renderCart();
-    renderMenu();
+    refreshAllInBagTags();
     if (state.cart.length === 0) {
       setPanelStep(1);
     }
@@ -643,12 +702,13 @@
       >
         <div class="video-thumb-wrap">
           <video
-            src="${reel.videoSrc}"
-            preload="auto"
-            autoplay
+            data-src="${reel.videoSrc}"
+            data-lazy-video
+            preload="none"
             muted
             loop
             playsinline
+            webkit-playsinline
           ></video>
           <span class="video-tag">${escapeHtml(reel.platform)}</span>
           <span class="video-ext-badge" aria-hidden="true">
@@ -670,6 +730,9 @@
     if (!el) return;
     el.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    if (id === "mobile-drawer") {
+      document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "true");
+    }
   }
 
   function closeModal(id) {
@@ -677,10 +740,135 @@
     if (!el) return;
     el.classList.remove("is-open");
     document.body.style.overflow = "";
+    if (id === "mobile-drawer") {
+      document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+    }
   }
 
   // ==========================================================================
-  // FULL-SCREEN SEQUENTIAL VIDEO ROTATOR (Events)
+  // SMART VIDEO LOADER & VIEWPORT PLAYBACK (Prevents 20MB initial download stampede)
+  // ==========================================================================
+
+  function hydrateVideo(vid) {
+    if (!vid || vid.dataset.hydrated === "true") return;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+    vid.setAttribute("muted", "");
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    const src = vid.dataset.src;
+    if (src) {
+      vid.src = src;
+      vid.preload = "auto";
+      vid.load();
+    }
+    vid.dataset.hydrated = "true";
+  }
+
+  function safePlayVideo(vid) {
+    if (!vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+    const p = vid.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
+
+  function initSmartVideos() {
+    // Ensure primary center hero video is explicitly muted/playsInline for iOS Safari
+    const heroPrimary = document.querySelector(".hero-video-stage video[src]");
+    if (heroPrimary) safePlayVideo(heroPrimary);
+
+    // 1. Desktop-only Hero side panels (never downloaded on <=880px mobile screens)
+    const sideVideos = Array.from(document.querySelectorAll("video[data-hero-side]"));
+    const desktopMq = window.matchMedia("(min-width: 881px)");
+    const syncHeroSideVideos = () => {
+      if (desktopMq.matches) {
+        sideVideos.forEach((vid) => {
+          hydrateVideo(vid);
+          safePlayVideo(vid);
+        });
+      } else {
+        sideVideos.forEach((vid) => vid.pause());
+      }
+    };
+    syncHeroSideVideos();
+    if (typeof desktopMq.addEventListener === "function") {
+      desktopMq.addEventListener("change", syncHeroSideVideos);
+    } else if (typeof desktopMq.addListener === "function") {
+      desktopMq.addListener(syncHeroSideVideos);
+    }
+
+    // One-time touch/click unlock for iOS Low Power Mode where autoplay pauses until first interaction
+    const unlockIOSVideos = () => {
+      const heroSec = document.querySelector(".hero");
+      if (heroSec) {
+        const rect = heroSec.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight && heroPrimary && heroPrimary.paused) {
+          safePlayVideo(heroPrimary);
+        }
+      }
+    };
+    window.addEventListener("touchstart", unlockIOSVideos, { once: true, passive: true });
+    window.addEventListener("click", unlockIOSVideos, { once: true, passive: true });
+
+    // 2. Pause Hero videos when scrolled completely past the hero to save iOS hardware decoders
+    const heroSection = document.querySelector(".hero");
+    if (heroSection && typeof IntersectionObserver === "function") {
+      const heroVideos = Array.from(heroSection.querySelectorAll("video"));
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries[0]?.isIntersecting;
+          heroVideos.forEach((vid) => {
+            if (visible) {
+              if (!vid.hasAttribute("data-hero-side") || desktopMq.matches) {
+                safePlayVideo(vid);
+              }
+            } else {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.01 }
+      );
+      heroObs.observe(heroSection);
+    }
+
+    // 3. Lazy-load & viewport-play/pause all below-the-fold videos (#story, #guide, #videos)
+    const lazyVideos = Array.from(document.querySelectorAll("video[data-lazy-video]"));
+    if (!lazyVideos.length) return;
+
+    if (typeof IntersectionObserver !== "function") {
+      lazyVideos.forEach((vid) => {
+        hydrateVideo(vid);
+        safePlayVideo(vid);
+      });
+      return;
+    }
+
+    const loadObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            hydrateVideo(vid);
+            safePlayVideo(vid);
+          } else if (vid.dataset.hydrated === "true") {
+            vid.pause();
+          }
+        });
+      },
+      { rootMargin: "80px 0px", threshold: 0.01 }
+    );
+
+    lazyVideos.forEach((vid) => loadObs.observe(vid));
+  }
+
+  // ==========================================================================
+  // FULL-SCREEN SEQUENTIAL VIDEO ROTATOR (Events — viewport-aware lazy load)
   // ==========================================================================
 
   function initVideoRotator(stageId, maxClipMs = 7000) {
@@ -689,23 +877,25 @@
     const videos = Array.from(stage.querySelectorAll("video.stage-video"));
     if (videos.length === 0) return;
 
-    if (videos.length === 1) {
-      videos[0].loop = true;
-      videos[0].play().catch(() => {});
-      return;
-    }
-
     let currentIdx = 0;
     let advanceTimer = null;
+    let isVisible = false;
 
     const showIndex = (nextIdx) => {
       clearTimeout(advanceTimer);
       const prev = videos[currentIdx];
       const next = videos[nextIdx];
 
-      next.currentTime = 0;
+      hydrateVideo(next);
+      if (next.readyState >= 1) {
+        try {
+          next.currentTime = 0;
+        } catch {
+          // Ignore seek errors on unbuffered iOS Safari streams
+        }
+      }
       next.classList.add("is-active");
-      next.play().catch(() => {});
+      if (isVisible) safePlayVideo(next);
 
       if (prev && prev !== next) {
         prev.classList.remove("is-active");
@@ -717,33 +907,69 @@
       }
 
       currentIdx = nextIdx;
-      advanceTimer = setTimeout(() => {
-        showIndex((currentIdx + 1) % videos.length);
-      }, maxClipMs);
+      if (isVisible && videos.length > 1) {
+        advanceTimer = setTimeout(() => {
+          showIndex((currentIdx + 1) % videos.length);
+        }, maxClipMs);
+      }
     };
 
     videos.forEach((vid, idx) => {
       vid.addEventListener("ended", () => {
-        if (idx === currentIdx) {
+        if (idx === currentIdx && isVisible) {
           showIndex((currentIdx + 1) % videos.length);
         }
       });
     });
 
-    // Kick off first video cleanly
-    videos[0].classList.add("is-active");
-    videos[0].play().catch(() => {});
-    advanceTimer = setTimeout(() => {
-      showIndex(1 % videos.length);
-    }, maxClipMs);
+    const startStage = () => {
+      if (isVisible) return;
+      isVisible = true;
+      hydrateVideo(videos[currentIdx]);
+      videos[currentIdx].classList.add("is-active");
+      safePlayVideo(videos[currentIdx]);
+      if (videos.length > 1) {
+        // Pre-hydrate next clip only once user approaches Events section
+        hydrateVideo(videos[(currentIdx + 1) % videos.length]);
+        clearTimeout(advanceTimer);
+        advanceTimer = setTimeout(() => {
+          showIndex((currentIdx + 1) % videos.length);
+        }, maxClipMs);
+      } else {
+        videos[0].loop = true;
+      }
+    };
+
+    const pauseStage = () => {
+      isVisible = false;
+      clearTimeout(advanceTimer);
+      videos.forEach((v) => v.pause());
+    };
+
+    if (typeof IntersectionObserver !== "function") {
+      startStage();
+      return;
+    }
+
+    const stageObs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          startStage();
+        } else {
+          pauseStage();
+        }
+      },
+      { rootMargin: "360px 0px", threshold: 0.01 }
+    );
+    stageObs.observe(stage);
   }
 
   // ==========================================================================
-  // NON-DISRUPTIVE SCROLL REVEALS (IntersectionObserver + visibility safety)
+  // NON-DISRUPTIVE SCROLL REVEALS (IntersectionObserver + self-cleaning fallback)
   // ==========================================================================
 
   function initScrollReveals() {
-    const targets = document.querySelectorAll(".reveal");
+    const targets = Array.from(document.querySelectorAll(".reveal"));
     if (!targets.length) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -752,20 +978,38 @@
       return;
     }
 
+    let pending = new Set(targets);
+    let rafId = 0;
+
+    const markVisible = (el) => {
+      el.classList.add("is-visible");
+      pending.delete(el);
+      if (pending.size === 0) {
+        window.removeEventListener("scroll", onScrollFallback);
+      }
+    };
+
     const revealVisibleInViewport = () => {
-      targets.forEach((el) => {
+      rafId = 0;
+      pending.forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight + 60) {
-          el.classList.add("is-visible");
+          markVisible(el);
         }
       });
+    };
+
+    const onScrollFallback = () => {
+      if (!rafId && pending.size > 0) {
+        rafId = window.requestAnimationFrame(revealVisibleInViewport);
+      }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            markVisible(entry.target);
             observer.unobserve(entry.target);
           }
         });
@@ -775,7 +1019,9 @@
 
     targets.forEach((el) => observer.observe(el));
     revealVisibleInViewport();
-    window.addEventListener("scroll", revealVisibleInViewport, { passive: true });
+    if (pending.size > 0) {
+      window.addEventListener("scroll", onScrollFallback, { passive: true });
+    }
   }
 
   // ==========================================================================
@@ -792,6 +1038,7 @@
     renderQuickSides();
     renderCart();
     renderVideos();
+    initSmartVideos();
     initVideoRotator("events-video-stage", 7500);
     initScrollReveals();
 
@@ -825,10 +1072,12 @@
       });
     });
 
-    // Search filter
+    // Search filter (light debounce prevents DOM thrashing on mobile typing)
+    let searchTimer = 0;
     document.getElementById("menu-search")?.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
-      renderMenu();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => renderMenu(), 120);
     });
 
     // Menu & Cart interactions
@@ -842,7 +1091,7 @@
       const side = MENU_ITEMS.find((m) => m.id === btn.dataset.quickSide);
       if (!side) return;
       addItemToCart(side, { variantIndex: 0, optionIndex: 0, qty: 1 });
-      renderMenu();
+      refreshAllInBagTags();
     });
 
     document.getElementById("clear-bag-btn")?.addEventListener("click", () => {
@@ -850,7 +1099,7 @@
       state.cart = [];
       saveCart();
       renderCart();
-      renderMenu();
+      refreshAllInBagTags();
       setPanelStep(1);
       showToast("Order bag cleared");
     });
@@ -861,7 +1110,7 @@
     document.getElementById("go-delivery-btn")?.addEventListener("click", () => setPanelStep(2));
     document.getElementById("back-to-bag-btn")?.addEventListener("click", () => setPanelStep(1));
 
-    // WhatsApp checkout
+    // WhatsApp checkout (with iOS Safari / in-app browser popup-blocker fallback)
     document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (state.cart.length === 0) {
@@ -871,7 +1120,11 @@
       }
       const summary = buildOrderSummaryText(true);
       if (!summary) return;
-      window.open(buildWhatsAppUrl(summary), "_blank", "noopener,noreferrer");
+      const url = buildWhatsAppUrl(summary);
+      const popup = window.open(url, "_blank", "noopener,noreferrer");
+      if (!popup) {
+        window.location.href = url;
+      }
     });
 
     // Receipt preview modal

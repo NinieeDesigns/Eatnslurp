@@ -9,13 +9,26 @@
     content="eatnslurp cooks fresh Nigerian soups, rich stews, and steaming peppersoup bowls to order in Uyo, Akwa Ibom. Order bowls or 1L–5L pots any day via WhatsApp."
   />
 
-  <!-- Fonts: Sora (headers & UI controls) + Plus Jakarta Sans (body) -->
+  <!-- Fonts: Sora (headers & UI controls) + Plus Jakarta Sans (body) — non-blocking for instant iOS/mobile first paint -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
+  />
+  <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <link rel="icon" type="image/jpeg" href="assets/brand/eatnslurp-logo.jpg" />
   <link rel="stylesheet" href="styles/main.css" />
@@ -49,7 +62,7 @@
       </nav>
 
       <a href="#top" class="brand-center" aria-label="eatnslurp home">
-        <img src="assets/brand/eatnslurp-logo.jpg" alt="eatnslurp logo" class="brand-logo-img" />
+        <img src="assets/brand/eatnslurp-logo.jpg" alt="eatnslurp logo" class="brand-logo-img" width="38" height="38" decoding="async" />
         <span class="brand-wordmark">eatn<span class="accent">slurp</span></span>
       </a>
 
@@ -90,13 +103,13 @@
     <section class="hero">
       <div class="hero-video-stage" aria-hidden="true">
         <div class="hero-video-panel hero-video-panel--side">
-          <video src="assets/videos/kitchen-2.mp4" preload="auto" autoplay muted loop playsinline></video>
+          <video data-src="assets/videos/kitchen-2.mp4" data-hero-side preload="none" muted loop playsinline webkit-playsinline></video>
         </div>
         <div class="hero-video-panel">
-          <video src="assets/videos/kitchen-6.mp4" preload="auto" autoplay muted loop playsinline></video>
+          <video src="assets/videos/kitchen-6.mp4" preload="auto" autoplay muted loop playsinline webkit-playsinline></video>
         </div>
         <div class="hero-video-panel hero-video-panel--side">
-          <video src="assets/videos/kitchen-3.mp4" preload="auto" autoplay muted loop playsinline></video>
+          <video data-src="assets/videos/kitchen-3.mp4" data-hero-side preload="none" muted loop playsinline webkit-playsinline></video>
         </div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -167,12 +180,13 @@
 
         <div class="split-media reveal reveal-delay-1">
           <video
-            src="assets/videos/kitchen-4.mp4"
-            preload="auto"
-            autoplay
+            data-src="assets/videos/kitchen-4.mp4"
+            data-lazy-video
+            preload="none"
             muted
             loop
             playsinline
+            webkit-playsinline
           ></video>
         </div>
       </div>
@@ -376,12 +390,13 @@
 
         <div class="split-media reveal reveal-delay-1">
           <video
-            src="assets/videos/litre-guide.mp4"
-            preload="auto"
-            autoplay
+            data-src="assets/videos/litre-guide.mp4"
+            data-lazy-video
+            preload="none"
             muted
             loop
             playsinline
+            webkit-playsinline
           ></video>
         </div>
       </div>
@@ -392,8 +407,8 @@
          =================================================================== -->
     <section class="events-section" id="events">
       <div class="events-video-stage" id="events-video-stage" aria-hidden="true">
-        <video class="stage-video is-active" src="assets/videos/events-1.mp4" preload="auto" autoplay muted playsinline></video>
-        <video class="stage-video" src="assets/videos/events-2.mp4" preload="auto" muted playsinline></video>
+        <video class="stage-video is-active" data-src="assets/videos/events-1.mp4" preload="none" muted playsinline webkit-playsinline></video>
+        <video class="stage-video" data-src="assets/videos/events-2.mp4" preload="none" muted playsinline webkit-playsinline></video>
       </div>
       <div class="events-scrim" aria-hidden="true"></div>
 
@@ -454,21 +469,21 @@
 
         <div class="flyers-row">
           <div class="flyer-card reveal" data-flyer-src="assets/brand/menu-bowls-sides.jpg" data-flyer-title="Peppersoup, Specials &amp; Sides Menu">
-            <img src="assets/brand/menu-bowls-sides.jpg" alt="Eatnslurp Peppersoup and Sides Menu Flyer" loading="lazy" />
+            <img src="assets/brand/menu-bowls-sides.jpg" alt="Eatnslurp Peppersoup and Sides Menu Flyer" loading="lazy" decoding="async" width="852" height="1024" />
             <div class="flyer-card-caption">
               <span>Bowls &amp; sides menu</span>
               <span>Zoom &rarr;</span>
             </div>
           </div>
           <div class="flyer-card reveal reveal-delay-1" data-flyer-src="assets/brand/menu-soup-litres.jpg" data-flyer-title="1L – 5L Nigerian Soup Menu">
-            <img src="assets/brand/menu-soup-litres.jpg" alt="Eatnslurp Soup Litre Menu Flyer" loading="lazy" />
+            <img src="assets/brand/menu-soup-litres.jpg" alt="Eatnslurp Soup Litre Menu Flyer" loading="lazy" decoding="async" width="764" height="1024" />
             <div class="flyer-card-caption">
               <span>Soup litre menu</span>
               <span>Zoom &rarr;</span>
             </div>
           </div>
           <div class="flyer-card reveal reveal-delay-2" data-flyer-src="assets/brand/menu-stew-litres.jpg" data-flyer-title="2L – 5L Stew &amp; Special Selections Menu">
-            <img src="assets/brand/menu-stew-litres.jpg" alt="Eatnslurp Stew Litre Menu Flyer" loading="lazy" />
+            <img src="assets/brand/menu-stew-litres.jpg" alt="Eatnslurp Stew Litre Menu Flyer" loading="lazy" decoding="async" width="764" height="1024" />
             <div class="flyer-card-caption">
               <span>Stew litre menu</span>
               <span>Zoom &rarr;</span>
@@ -574,7 +589,7 @@
     <div class="modal-dialog" style="max-width: 640px;">
       <button class="modal-close" data-close-modal="flyer-modal" aria-label="Close flyer">&times;</button>
       <h3 id="flyer-modal-title" style="font-family: var(--font-display); margin: 0 2.5rem 1rem 0;">Menu Flyer</h3>
-      <img id="flyer-modal-img" src="assets/brand/menu-bowls-sides.jpg" alt="Eatnslurp Official Menu Flyer" style="width: 100%; border-radius: 14px;" />
+      <img id="flyer-modal-img" alt="Eatnslurp Official Menu Flyer" decoding="async" style="width: 100%; border-radius: 14px;" />
     </div>
   </div>
 
