@@ -39,7 +39,7 @@
   const STORAGE_KEY = "eatnslurp_order_bag_v1";
 
   const state = {
-    activeCategory: "bowls",
+    activeCategory: "all",
     searchQuery: "",
     panelStep: 1,
     globalSoupSize: "1 Litre",
@@ -137,11 +137,11 @@
         </div>
       `;
       document.getElementById("reset-search-btn")?.addEventListener("click", () => {
-        state.activeCategory = "bowls";
+        state.activeCategory = "all";
         state.searchQuery = "";
         const searchInput = document.getElementById("menu-search");
         if (searchInput) searchInput.value = "";
-        syncCategoryUI("bowls");
+        syncCategoryUI("all");
         renderMenu();
       });
       return;
