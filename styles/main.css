@@ -1637,8 +1637,10 @@ aside[id] {
 
 .flyer-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top center;
 }
 
 .flyer-card-caption {
@@ -1892,6 +1894,14 @@ aside[id] {
   justify-content: center;
 }
 
+#flyer-modal-img {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
 .video-frame-wrap {
   position: relative;
   width: 100%;
@@ -2020,6 +2030,26 @@ aside[id] {
   .litre-hero-bar {
     grid-template-columns: 1fr;
   }
+
+  .flyers-row {
+    gap: 0.95rem;
+  }
+
+  .flyer-card {
+    border-radius: 16px;
+  }
+
+  .flyer-card img {
+    height: 220px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .flyer-card-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2031,6 +2061,10 @@ aside[id] {
 
   .litre-size-bar {
     border-radius: 16px;
+  }
+
+  .flyer-card img {
+    height: 190px;
   }
 
   .litre-row {
