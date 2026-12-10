@@ -37,10 +37,13 @@
   ];
 
   const STORAGE_KEY = "eatnslurp_order_bag_v1";
+  const MOBILE_ALL_LIMIT = 4;
+  const mobileMq = window.matchMedia("(max-width: 880px)");
 
   const state = {
     activeCategory: "all",
     searchQuery: "",
+    mobileAllExpanded: false,
     panelStep: 1,
     globalSoupSize: "1 Litre",
     globalStewSize: "2 Litres",
@@ -153,7 +156,32 @@
       return;
     }
 
-    stage.innerHTML = `<div class="menu-grid">${items.map((item) => buildDishCardHTML(item)).join("")}</div>`;
+    const useMobileCap =
+      state.activeCategory === "all" &&
+      !state.searchQuery.trim() &&
+      mobileMq.matches &&
+      items.length > MOBILE_ALL_LIMIT;
+
+    const visibleItems =
+      useMobileCap && !state.mobileAllExpanded ? items.slice(0, MOBILE_ALL_LIMIT) : items;
+
+    const remainingCount = items.length - MOBILE_ALL_LIMIT;
+    const seeMoreHtml = useMobileCap
+      ? `
+        <div class="menu-see-more-wrap">
+          <button
+            type="button"
+            class="pill-btn ${state.mobileAllExpanded ? "pill-btn--outline-dark" : "pill-btn--dark"} menu-see-more-btn"
+            data-action="toggle-mobile-all"
+            aria-expanded="${state.mobileAllExpanded ? "true" : "false"}"
+          >
+            ${state.mobileAllExpanded ? "Show less" : `See more (${remainingCount} more dishes)`}
+          </button>
+        </div>
+      `
+      : "";
+
+    stage.innerHTML = `<div class="menu-grid">${visibleItems.map((item) => buildDishCardHTML(item)).join("")}</div>${seeMoreHtml}`;
   }
 
   function buildLitreBuilderHTML(category, items) {
@@ -391,6 +419,15 @@
     if (!btn) return;
 
     const { action, itemId } = btn.dataset;
+
+    if (action === "toggle-mobile-all") {
+      state.mobileAllExpanded = !state.mobileAllExpanded;
+      renderMenu();
+      if (!state.mobileAllExpanded) {
+        document.getElementById("menu")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
 
     if (action === "set-global-size") {
       const { category, size } = btn.dataset;
@@ -1062,6 +1099,16 @@
         }
       });
     });
+
+    // Re-sync All dishes mobile 4-card cap if viewport crosses 880px
+    const onMobileMqChange = () => {
+      if (state.activeCategory === "all") renderMenu();
+    };
+    if (typeof mobileMq.addEventListener === "function") {
+      mobileMq.addEventListener("change", onMobileMqChange);
+    } else if (typeof mobileMq.addListener === "function") {
+      mobileMq.addListener(onMobileMqChange);
+    }
 
     // Category tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {

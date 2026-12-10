@@ -792,6 +792,17 @@ aside[id] {
   gap: 1.25rem;
 }
 
+.menu-see-more-wrap {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-see-more-btn {
+  width: 100%;
+  max-width: 320px;
+}
+
 /* Smart Litre Segmented Pill Selector (distinct from food cards) & Dish Rows */
 .litre-builder-wrap {
   display: flex;
